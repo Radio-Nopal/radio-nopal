@@ -1,41 +1,44 @@
-import React from "react";
-import Header from "../components/Header";
-import Footer from "../components/Footer";
-import ProductCard from "../components/MerchStore/ProductCard/ProductCard";
-import products from "../mock/mockProducts";
+import React, { useState, useEffect } from 'react';
+// import products from '../mock/mockProducts';
+import { obtenerUrlDePrimeraImagen, client } from '../util/sanityClient';
 
+export default function MerchStore() {
+  const [products, setProducts] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+  useEffect(() => {
+    const query = '*[_type == "product" ]';
 
-const fakeProducts = [
-  {
-    _id: "string",
-    name: "string",
-    description: "string",
-    price: 0,
-    image: undefined,
-    stock: 0,
-  },
-];
+    client
+      .fetch(query)
+      .then((response) => {
+        setProducts(response);
+        setIsLoading(false);
+      })
+      .catch((err) => console.error(err));
+  }, []);
+  console.log(isLoading);
+  console.log(products);
 
-export default function MerchStore()  {
   return (
-    
-      
-      <div>
-        <h1>Merch Store</h1>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: "16px" }}>
+
+    <div>
+      <h1>Merch Store</h1>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px' }}>
         {products.map((product) => (
           <a href={`/#/merch-store/${product.slug}`}>
-          <div key={product.id} style={{ border: "2px solid #92d1e2", padding: "8px", borderRadiuss: "8px" }}>
-            <h2>{product.name}</h2>
-            
-            <p>${product.price.toFixed(2)}</p>
-            <img src={product.image} alt={product.name} />
-          </div>
+            <div key={product.id} style={{ border: '2px solid #92d1e2', padding: '8px', borderRadiuss: '8px' }}>
+              <h2>{product.name}</h2>
+
+              <p>
+                $
+                {product.price.toFixed(2)}
+              </p>
+              <img src= {obtenerUrlDePrimeraImagen(product.images)} alt={product.name} />
+            </div>
           </a>
         ))}
       </div>
 
-      
-      </div >
-      );
+    </div>
+  );
 }
