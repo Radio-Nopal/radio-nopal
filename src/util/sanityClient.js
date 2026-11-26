@@ -15,7 +15,9 @@ export function urlDeImagen(source) {
 }
 
 export function obtenerUrlDePrimeraImagen(arrayDeImagenes) {
-  const imagen = arrayDeImagenes?.[0]?.imagen;
+  const imagen = arrayDeImagenes?.[0]?.imagen || arrayDeImagenes?.[0];
+  console.log('Imagen obtenida:', imagen);
+  console.log(arrayDeImagenes);
 
   if (!imagen) return '';
 
