@@ -28,8 +28,7 @@ function Programacion() {
       <br />
       <Calendar
         view={width < breakpoint ? 'dayGridDay' : 'dayGridWeek'}
-        googleCalendarApiKey={process.env.REACT_APP_GOOGLE_CALENDAR_API_KEY}
-        googleCalendarId={process.env.REACT_APP_CALENDAR_ID_1}
+        apiUrl={process.env.REACT_APP_LIBRETIME_API_URL}
         titulo="Esta semana en Radio Nopal"
       />
       <ListaDeProgramas queryFilter="&& archivado == false" />
