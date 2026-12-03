@@ -1,38 +1,48 @@
 import streams from '../streams.constants';
 
-const browserTimeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+// Ordena eventos de LibreTime para encontrar el que está al aire ahora.
+const ordenarEventos = (data) => {
+  const DIAS = [
+    'monday',
+    'tuesday',
+    'wednesday',
+    'thursday',
+    'friday',
+    'saturday',
+    'sunday',
+  ];
+  const eventos = [];
+  [...DIAS, ...DIAS.map((d) => `next${d}`)].forEach((clave) => {
+    (data[clave] || []).forEach((p) => {
+      eventos.push({
+        id: `${p.instance_id ?? p.start_timestamp}`,
+        title: p.name,
+        start: new Date(`${p.start_timestamp.replace(' ', 'T')}Z`),
+        end: new Date(`${p.end_timestamp.replace(' ', 'T')}Z`),
+      });
+    });
+  });
+  return eventos;
+};
 
 function getCalendarData(dispatch) {
   const fetchStreamData = async (stream) => {
-    const { streamingId, calendarId, calendarApiKey } = stream;
-
-    const startTime = `${new Date().toISOString().split('.')[0]}Z`;
-    const endTime = `${new Date(Date.now() + (1000)).toISOString().split('.')[0]}Z`;
-    const calendarUrl = `https://www.googleapis.com/calendar/v3/calendars/${calendarId}/events?key=${calendarApiKey}&timeMin=${startTime}&timeMax=${endTime}&timeZone=${browserTimeZone}&singleEvents=true`;
+    const { streamingId, apiUrl } = stream;
 
     try {
-      const response = await fetch(calendarUrl);
-      const data = await response.json();
-      /*
+      const resp = await fetch(`${apiUrl}/api/week-info`);
+      const eventos = ordenarEventos(await resp.json());
+
       const now = new Date();
-      const currentHour = now.getHours();
-      const currentEvent = data.items.find((event) => {
-        const eventStart = new Date(event.start.dateTime);
-        const eventEnd = new Date(event.end.dateTime);
-        const eventStartHour = eventStart.getHours();
-        const eventEndHour = eventEnd.getHours();
-        return eventStartHour <= currentHour && currentHour < eventEndHour;
-      });
-      */
-      const { items } = data;
-      const lastEvent = items?.[0];
-      if (!lastEvent) {
+      const currentEvent = eventos.find(
+        (e) => e.start <= now && now < e.end,
+      );
+
+      if (!currentEvent) {
         return;
       }
-      const { summary } = lastEvent;
 
-      const nowPlaying = summary; // data.items[0]?.summary;
-      dispatch({ type: 'nowPlaying', payload: nowPlaying, streamingId });
+      dispatch({ type: 'nowPlaying', payload: currentEvent.title, streamingId });
     } catch (error) {
       console.error('Oh no, an error occurred:', error);
     }
