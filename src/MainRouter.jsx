@@ -33,7 +33,7 @@ function MainRouter() {
   }, [dispatch]);
 
   return (
-    <HashRouter basename={process.env.PUBLIC_URL}>
+    <HashRouter>
       <ScrollToTop />
       <Routes>
         <Route exact path="/info/:slug" element={<GenericPage />} />
