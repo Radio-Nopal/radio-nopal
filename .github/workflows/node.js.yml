@@ -7,6 +7,13 @@ on:
   push:
     branches:
       - main
+      - staging
+
+concurrency:
+  group: gh-pages
+  cancel-in-progress: false
+  queue: max
+
 permissions:
   contents: write
 jobs:
@@ -24,6 +31,7 @@ jobs:
         run: npm run build
         env:
           CI: false
+          PUBLIC_URL: ${{ github.ref == 'refs/heads/staging' && '/staging' || '' }}
           REACT_APP_STREAM_NAME_1: ${{ secrets.REACT_APP_STREAM_NAME_1 }}
           REACT_APP_STREAM_NAME_2: ${{ secrets.REACT_APP_STREAM_NAME_2 }}
           REACT_APP_STREAM_NAME_3: ${{ secrets.REACT_APP_STREAM_NAME_3 }}
@@ -48,8 +56,26 @@ jobs:
           REACT_APP_LIBRETIME_API_URL: ${{ secrets.REACT_APP_LIBRETIME_API_URL || 'https://libretime.mensajito.mx' }}
           REACT_APP_LIBRETIME_API_URL_2: ${{ secrets.REACT_APP_LIBRETIME_API_URL_2 || 'https://tamayo.mensajito.mx' }}
 
-      - name: Deploy
-        uses: JamesIves/github-pages-deploy-action@4.1.4
+      - name: Prevent staging indexing
+        if: github.ref == 'refs/heads/staging'
+        run: sed -i 's|<head>|<head><meta name="robots" content="noindex">|' build/index.html
+
+      - name: Deploy main
+        if: github.ref == 'refs/heads/main'
+        uses: JamesIves/github-pages-deploy-action@v4
         with:
           branch: gh-pages
           folder: build
+          force: false
+          clean: true
+          clean-exclude: staging
+
+      - name: Deploy staging
+        if: github.ref == 'refs/heads/staging'
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          branch: gh-pages
+          folder: build
+          target-folder: staging
+          force: false
+          clean: true
