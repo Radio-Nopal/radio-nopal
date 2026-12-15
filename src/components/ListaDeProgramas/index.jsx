@@ -2,14 +2,14 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { client, obtenerUrlDePrimeraImagen } from '../../util/sanityClient';
 import Loader from '../Loader';
-import { obtenerHorarioConFormato } from '../../util/utils';
+import { generarSlug, obtenerHorarioConFormato } from '../../util/utils';
 import './ListaDeProgramas.scss';
 
 function ListaDeProgramas({ searchTerm, queryFilter = '' }) {
   const [datos, setDatos] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [lastId, setLastId] = useState(null);
-  const search = searchTerm ? `&& titulo match '${searchTerm}'` : '';
+  const search = searchTerm ? '&& (titulo match $searchTerm || slug.current match $searchSlug)' : '';
   const observerTarget = useRef(null);
 
   const fetchNextPage = (id, datosAnteriores) => {
@@ -23,7 +23,7 @@ function ListaDeProgramas({ searchTerm, queryFilter = '' }) {
     }] | order(_id) [0...12]{ ..., locutorxs[]-> {nombre} }`;
 
     client
-      .fetch(query)
+      .fetch(query, { searchTerm: searchTerm || '', searchSlug: generarSlug(searchTerm || '') })
       .then((result) => {
         if (result.length > 0) {
           setLastId(result[result.length - 1]._id);

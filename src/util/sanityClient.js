@@ -14,13 +14,13 @@ export function urlDeImagen(source) {
   return builder.image(source);
 }
 
-export function obtenerUrlDePrimeraImagen(arrayDeImagenes) {
+export function obtenerUrlDePrimeraImagen(arrayDeImagenes, width = 1600) {
   const imagen = arrayDeImagenes?.[0]?.imagen;
 
   if (!imagen) return '';
 
   return urlDeImagen(imagen)
-    .width(1600)
+    .width(width)
     .quality(75)
     .auto('format')
     .url();

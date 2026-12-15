@@ -45,6 +45,8 @@ jobs:
           REACT_APP_SANITY_DATASET: ${{ secrets.REACT_APP_SANITY_DATASET || 'production' }}
           REACT_APP_GOOGLE_ANALYTICS_TRACKING_ID: ${{ secrets.REACT_APP_GOOGLE_ANALYTICS_TRACKING_ID || 'UA-118625173-1' }}
           REACT_APP_MENSAJITO_SOCKET_URL: ${{ secrets.REACT_APP_MENSAJITO_SOCKET_URL || 'https://socket.mensajito.mx/' }}
+          REACT_APP_LIBRETIME_API_URL: ${{ secrets.REACT_APP_LIBRETIME_API_URL || 'https://libretime.mensajito.mx' }}
+          REACT_APP_LIBRETIME_API_URL_2: ${{ secrets.REACT_APP_LIBRETIME_API_URL_2 || 'https://tamayo.mensajito.mx' }}
 
       - name: Deploy
         uses: JamesIves/github-pages-deploy-action@4.1.4

@@ -1,3 +1,12 @@
+export function generarSlug(texto) {
+  return texto
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
 export function formatFechasLegacy(fechasLegacy) {
   // Arregla el problema de que a veces el horario está escrito sin espacios entre los |
   return fechasLegacy

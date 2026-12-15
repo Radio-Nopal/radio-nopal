@@ -17,8 +17,8 @@ const ordenarEventos = (data) => {
       eventos.push({
         id: `${p.instance_id ?? p.start_timestamp}`,
         title: p.name,
-        start: new Date(`${p.start_timestamp.replace(' ', 'T')}Z`),
-        end: new Date(`${p.end_timestamp.replace(' ', 'T')}Z`),
+        start: p.start_timestamp,
+        end: p.end_timestamp,
       });
     });
   });
@@ -33,7 +33,18 @@ function getCalendarData(dispatch) {
       const resp = await fetch(`${apiUrl}/api/week-info`);
       const eventos = ordenarEventos(await resp.json());
 
-      const now = new Date();
+      const parts = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'America/Mexico_City',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hourCycle: 'h23',
+      }).formatToParts(new Date()).map(({ type, value }) => [type, value]));
+      // LibreTime devuelve fechas sin zona horaria, expresadas en hora de Ciudad de México.
+      const now = `${parts.year}-${parts.month}-${parts.day} ${parts.hour}:${parts.minute}:${parts.second}`;
       const currentEvent = eventos.find(
         (e) => e.start <= now && now < e.end,
       );
@@ -48,9 +59,7 @@ function getCalendarData(dispatch) {
     }
   };
 
-  streams.forEach(async (stream) => {
-    await fetchStreamData(stream);
-  });
+  return Promise.all(streams.map(fetchStreamData));
 }
 
 export default getCalendarData;

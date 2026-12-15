@@ -7,7 +7,7 @@ const streams = [
   {
     streamingId: 2,
     streamName: process.env.REACT_APP_STREAM_NAME_2 || 'nopalVentana',
-    apiUrl: process.env.REACT_APP_LIBRETIME_API_URL,
+    apiUrl: process.env.REACT_APP_LIBRETIME_API_URL_2,
   },
   {
     streamingId: 3,

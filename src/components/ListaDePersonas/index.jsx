@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { client, obtenerUrlDePrimeraImagen } from '../../util/sanityClient';
+import { generarSlug } from '../../util/utils';
 import TextoPortable from '../TextoPortable';
 import ContactLinks from '../HostsInfo/ContactLinks';
 import Loader from '../Loader';
@@ -9,7 +10,7 @@ import './ListaDePersonas.scss';
 function ListaDePersonas({ searchTerm }) {
   const [datos, setDatos] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
-  const search = searchTerm ? `&& nombre match '${searchTerm}'` : '';
+  const search = searchTerm ? '&& (nombre match $searchTerm || slug.current match $searchSlug)' : '';
   const [lastId, setLastId] = useState(null);
 
   const observerTarget = useRef(null);
@@ -26,7 +27,7 @@ function ListaDePersonas({ searchTerm }) {
     }`;
 
     client
-      .fetch(query)
+      .fetch(query, { searchTerm: searchTerm || '', searchSlug: generarSlug(searchTerm || '') })
       .then((result) => {
         if (result.length > 0) {
           setLastId(result[result.length - 1]._id);

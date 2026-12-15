@@ -1,19 +1,20 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { client } from '../../util/sanityClient';
+import { generarSlug } from '../../util/utils';
 import Loader from '../Loader';
 import './PagesList.scss';
 
 function PagesList({ searchTerm }) {
   const [data, setDatos] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
-  const search = searchTerm ? `&& titulo match '${searchTerm}'` : '';
+  const search = searchTerm ? '&& (titulo match $searchTerm || slug.current match $searchSlug)' : '';
 
   useEffect(() => {
     const query = ` *[_type == "pagina" ${search}]`;
 
     client
-      .fetch(query)
+      .fetch(query, { searchTerm: searchTerm || '', searchSlug: generarSlug(searchTerm || '') })
       .then((datosDeProgramas) => {
         setDatos(datosDeProgramas);
         setIsLoading(false);
