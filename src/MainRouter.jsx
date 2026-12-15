@@ -1,5 +1,5 @@
 import React, { useEffect, useContext } from 'react';
-import { HashRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import GenericPage from './pages/GenericPage';
 import Programa from './pages/Programa';
 import Persona from './pages/Persona';
@@ -33,7 +33,12 @@ function MainRouter() {
   }, [dispatch]);
 
   return (
-    <HashRouter>
+    <BrowserRouter basename={process.env.PUBLIC_URL}>
+      {process.env.PUBLIC_URL === '/staging' && (
+        <div className="bg-yellow-300 py-2 text-center font-bold text-black">
+          Versión de pruebas
+        </div>
+      )}
       <ScrollToTop />
       <Routes>
         <Route exact path="/info/:slug" element={<GenericPage />} />
@@ -47,7 +52,7 @@ function MainRouter() {
         <Route exact path="/chat" element={<ChatTest />} />
         <Route exact path="" element={<Home />} />
       </Routes>
-    </HashRouter>
+    </BrowserRouter>
   );
 }
 
