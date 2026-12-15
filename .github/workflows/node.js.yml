@@ -79,3 +79,18 @@ jobs:
           target-folder: staging
           force: false
           clean: true
+
+      - name: Prepare shared 404
+        if: github.ref == 'refs/heads/staging'
+        run: |
+          mkdir -p pages-shared
+          cp build/404.html pages-shared/404.html
+
+      - name: Deploy shared 404
+        if: github.ref == 'refs/heads/staging'
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          branch: gh-pages
+          folder: pages-shared
+          force: false
+          clean: false
