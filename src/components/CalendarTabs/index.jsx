@@ -34,8 +34,7 @@ function CalendarTabs() {
       <div className="text-justify">
         <Calendar
           view={view}
-          googleCalendarApiKey={current.apiKey}
-          googleCalendarId={current.calendarId}
+          apiUrl={current.apiUrl}
           titulo={current.title}
         />
       </div>

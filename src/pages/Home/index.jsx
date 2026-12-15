@@ -61,7 +61,7 @@ function Home() {
           <div
             className="relative h-0"
             style={{
-              top: '-6vh',
+              top: '-7.5vh',
             }}
           >
             <SocialNetworksLinks color={colorFondo?.hex} />
