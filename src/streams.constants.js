@@ -1,7 +1,7 @@
 const streams = [
   {
     streamingId: 1,
-    streamName: '00a48ebe728b',
+    streamName: process.env.REACT_APP_STREAM_NAME_2 || 'nopalA',
     apiUrl: process.env.REACT_APP_LIBRETIME_API_URL,
   },
   {
