@@ -2,9 +2,9 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import nopalLogo from '../../assets/images/nopal.svg';
 import SocialNetworksLinks from '../SocialNetworksLinks';
-import FooterSubscription from './FooterSubscription';
-import FooterNavigation from './FooterNavigation';
-import FooterContact from './FooterContact';
+// import FooterSubscription from './FooterSubscription';
+// import FooterNavigation from './FooterNavigation';
+// import FooterContact from './FooterContact';
 import './Footer.scss';
 
 function Footer() {
@@ -43,11 +43,13 @@ function Footer() {
           </div>
         </footer>
       </div>
+      {/*
       <FooterSubscription />
       <footer className="bg-neutral-900 text-white">
         <FooterNavigation />
         <FooterContact />
       </footer>
+      */}
     </>
   );
 }

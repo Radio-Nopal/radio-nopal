@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Tilt } from 'react-tilt';
-import DayCalendar from '../../components/Calendar/DayCalendar';
+// import DayCalendar from '../../components/Calendar/DayCalendar';
 import { client, obtenerUrlDePrimeraImagen } from '../../util/sanityClient';
 import PageContent from '../../components/Page/PageContent';
 import Header from '../../components/Header';
@@ -75,7 +75,7 @@ function Home() {
         contenido={contenido}
         isLoading={isLoading}
       />
-      <DayCalendar />
+      {/* <DayCalendar /> */}
       <CalendarTabs />
       <TelegramWidget />
       <Footer />
