@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { FaSearch } from 'react-icons/fa';
+import { generarSlug } from '../../util/utils';
 import './SearchBar.scss';
 
 function SearchBar({ fullWidth, ocultarMenu }) {
@@ -11,7 +12,8 @@ function SearchBar({ fullWidth, ocultarMenu }) {
 
   const redirect = () => {
     ocultarMenu();
-    if (searchTerm.length > 0) navigate(`/busqueda/${searchTerm}`);
+    const slug = generarSlug(searchTerm);
+    if (slug) navigate(`/busqueda/${slug}`, { state: { searchTerm } });
   };
 
   const onKeyUp = (e) => {

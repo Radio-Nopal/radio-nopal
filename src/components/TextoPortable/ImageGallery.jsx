@@ -1,17 +1,21 @@
 import React from 'react';
 import AliceCarousel from 'react-alice-carousel';
 import { urlDeImagen } from '../../util/sanityClient';
+import { useViewport } from '../../util/viewPort';
 import 'react-alice-carousel/lib/alice-carousel.css';
 import './ImageGallery.scss';
 
 const handleDragStart = (e) => e.preventDefault();
 
 export default function ImageGallery({ imagenesCabecera }) {
+  const { width } = useViewport();
+  const breakpoint = 600;
+  const isMobile = width < breakpoint;
+
   const slides = imagenesCabecera.map(
     ({
       imagen, enlace, title, fontColor, fontSize, mixcloudUrl,
     }) => {
-      console.log({ mixcloudUrl });
       const imageUrl = imagen?.asset
         ? urlDeImagen(imagen).width(1600).quality(75).auto('format')
           .url()
@@ -36,6 +40,7 @@ export default function ImageGallery({ imagenesCabecera }) {
                 backgroundColor: 'black',
                 opacity: 0.5,
                 fontSize,
+                padding: '1rem',
                 position: 'absolute',
                 color: fontColor.hex || 'white',
                 width: '100%',
@@ -50,13 +55,13 @@ export default function ImageGallery({ imagenesCabecera }) {
           {mixcloudUrl && (
             <div
               style={{
-                width: '50%',
+                width: isMobile ? '100%' : '40%',
                 position: 'absolute',
                 bottom: '0px',
               }}
             >
               <iframe
-                width="80%"
+                width="100%"
                 height="60"
                 title="Mixcloud Player"
                 src={`https://www.mixcloud.com/widget/iframe/?hide_cover=1&mini=1&light=0&feed=${mixcloudUrl}`}

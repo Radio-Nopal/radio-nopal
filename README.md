@@ -10,6 +10,13 @@ https://radionopal.com/
 
 Desarrollado con create-react-app
 
+Configura las URL base de LibreTime en tu archivo `.env`:
+
+- `REACT_APP_LIBRETIME_API_URL`: línea 1 (`https://libretime.mensajito.mx`).
+- `REACT_APP_LIBRETIME_API_URL_2`: línea 2 (`https://tamayo.mensajito.mx`).
+
+Consulta `.env-example` para las demás variables.
+
 ```sh
 $ npm install
 $ npm start

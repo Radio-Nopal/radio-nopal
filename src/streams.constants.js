@@ -7,14 +7,12 @@ const streams = [
   {
     streamingId: 2,
     streamName: process.env.REACT_APP_STREAM_NAME_2 || 'nopalVentana',
-    calendarId: process.env.REACT_APP_CALENDAR_ID_2,
-    calendarApiKey: process.env.REACT_APP_GOOGLE_CALENDAR_API_KEY,
+    apiUrl: process.env.REACT_APP_LIBRETIME_API_URL_2,
   },
   {
     streamingId: 3,
     streamName: process.env.REACT_APP_STREAM_NAME_3 || '2e6953be728b',
-    calendarId: process.env.REACT_APP_CALENDAR_ID_3,
-    calendarApiKey: process.env.REACT_APP_GOOGLE_CALENDAR_API_KEY,
+    apiUrl: process.env.REACT_APP_LIBRETIME_API_URL,
   },
 ];
 

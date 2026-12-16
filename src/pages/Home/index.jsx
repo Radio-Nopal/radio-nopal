@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Tilt } from 'react-tilt';
+// import DayCalendar from '../../components/Calendar/DayCalendar';
 import { client, obtenerUrlDePrimeraImagen } from '../../util/sanityClient';
 import PageContent from '../../components/Page/PageContent';
 import Header from '../../components/Header';
@@ -61,7 +62,7 @@ function Home() {
           <div
             className="relative h-0"
             style={{
-              top: '-6vh',
+              top: '-7.5vh',
             }}
           >
             <SocialNetworksLinks color={colorFondo?.hex} />
@@ -74,6 +75,7 @@ function Home() {
         contenido={contenido}
         isLoading={isLoading}
       />
+      {/* <DayCalendar /> */}
       <CalendarTabs />
       <TelegramWidget />
       <Footer />
