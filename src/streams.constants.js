@@ -1,9 +1,14 @@
 const streams = [
   {
     streamingId: 1,
+<<<<<<< Updated upstream
     streamName: process.env.REACT_APP_STREAM_NAME_1 || 'nopalA',
     calendarId: process.env.REACT_APP_CALENDAR_ID_1,
     calendarApiKey: process.env.REACT_APP_GOOGLE_CALENDAR_API_KEY,
+=======
+    streamName: '00a48ebe728b',
+    apiUrl: process.env.REACT_APP_LIBRETIME_API_URL,
+>>>>>>> Stashed changes
   },
   {
     streamingId: 2,

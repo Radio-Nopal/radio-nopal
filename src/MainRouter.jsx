@@ -33,7 +33,16 @@ function MainRouter() {
   }, [dispatch]);
 
   return (
+<<<<<<< Updated upstream
     <HashRouter>
+=======
+    <BrowserRouter basename={process.env.PUBLIC_URL}>
+      {process.env.PUBLIC_URL === '/staging' && (
+        <div className="bg-yellow-300 py-2 text-center font-bold fixed text-black">
+          Versión de pruebas
+        </div>
+      )}
+>>>>>>> Stashed changes
       <ScrollToTop />
       <Routes>
         <Route exact path="/info/:slug" element={<GenericPage />} />
